@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="msraFafpJposyiFwBNG2AQ9YLEdCKxr8COyEE4Y4">
+    <title>Photobooth Online Gratis - Photobooth Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/build/assets/app-DnvkXFB4.css" /><link rel="modulepreload" as="script" href="/build/assets/app-DQliuXOn.js" /><link rel="stylesheet" href="/build/assets/app-DnvkXFB4.css" /><script type="module" src="/build/assets/app-DQliuXOn.js"></script></head>
+<body class="min-h-screen bg-[#0c0b0a] font-sans text-stone-100 antialiased">
+    <div x-data="landing(JSON.parse('[{\u0022id\u0022:1,\u0022name\u0022:\u0022Racing Zoom\u0022,\u0022style\u0022:\u0022racing\u0022,\u0022desc\u0022:\u0022Strip 3 foto, kencang dan penuh energi\u0022,\u0022canvas\u0022:{\u0022w\u0022:600,\u0022h\u0022:1800},\u0022theme\u0022:{\u0022from\u0022:\u0022#ef4444\u0022,\u0022to\u0022:\u0022#7f1d1d\u0022,\u0022accent\u0022:\u0022#facc15\u0022,\u0022text\u0022:\u0022#ffffff\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022bolt\u0022,\u0022color\u0022:\u0022#facc15\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022FULL THROTTLE\u0022,\u0022y\u0022:90.5},\u0022slots\u0022:[{\u0022x\u0022:8,\u0022y\u0022:3,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:31.5,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:60,\u0022w\u0022:84,\u0022h\u0022:27}],\u0022overlay_url\u0022:null},{\u0022id\u0022:2,\u0022name\u0022:\u0022Wild City\u0022,\u0022style\u0022:\u0022skyline\u0022,\u0022desc\u0022:\u0022Grid 2x3, senja kota yang hangat\u0022,\u0022canvas\u0022:{\u0022w\u0022:1200,\u0022h\u0022:1800},\u0022theme\u0022:{\u0022from\u0022:\u0022#fb923c\u0022,\u0022to\u0022:\u0022#0ea5e9\u0022,\u0022accent\u0022:\u0022#ffffff\u0022,\u0022text\u0022:\u0022#ffffff\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022paw\u0022,\u0022color\u0022:\u0022#ffffff\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Wild City\u0022,\u0022y\u0022:90},\u0022slots\u0022:[{\u0022x\u0022:5,\u0022y\u0022:3,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:52,\u0022y\u0022:3,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:5,\u0022y\u0022:31,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:52,\u0022y\u0022:31,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:5,\u0022y\u0022:59,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:52,\u0022y\u0022:59,\u0022w\u0022:43,\u0022h\u0022:26}],\u0022overlay_url\u0022:null},{\u0022id\u0022:3,\u0022name\u0022:\u0022Toy Room\u0022,\u0022style\u0022:\u0022toy\u0022,\u0022desc\u0022:\u0022Grid 2x2, langit biru dan selotip warna\u0022,\u0022canvas\u0022:{\u0022w\u0022:1200,\u0022h\u0022:1600},\u0022theme\u0022:{\u0022from\u0022:\u0022#38bdf8\u0022,\u0022to\u0022:\u0022#e0f2fe\u0022,\u0022accent\u0022:\u0022#facc15\u0022,\u0022text\u0022:\u0022#0c4a6e\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022cloud\u0022,\u0022color\u0022:\u0022#ffffff\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Toy Day\u0022,\u0022y\u0022:92},\u0022slots\u0022:[{\u0022x\u0022:5,\u0022y\u0022:4,\u0022w\u0022:43,\u0022h\u0022:40},{\u0022x\u0022:52,\u0022y\u0022:4,\u0022w\u0022:43,\u0022h\u0022:40},{\u0022x\u0022:5,\u0022y\u0022:47,\u0022w\u0022:43,\u0022h\u0022:40},{\u0022x\u0022:52,\u0022y\u0022:47,\u0022w\u0022:43,\u0022h\u0022:40}],\u0022overlay_url\u0022:null},{\u0022id\u0022:4,\u0022name\u0022:\u0022Retro Film\u0022,\u0022style\u0022:\u0022film\u0022,\u0022desc\u0022:\u00222 foto besar, strip film klasik dengan cap tanggal\u0022,\u0022canvas\u0022:{\u0022w\u0022:1000,\u0022h\u0022:1600},\u0022theme\u0022:{\u0022from\u0022:\u0022#fef3c7\u0022,\u0022to\u0022:\u0022#fcd34d\u0022,\u0022accent\u0022:\u0022#78350f\u0022,\u0022text\u0022:\u0022#78350f\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022dot\u0022,\u0022color\u0022:\u0022#78350f\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022PAYBOTH\u0022,\u0022y\u0022:92},\u0022slots\u0022:[{\u0022x\u0022:15,\u0022y\u0022:3,\u0022w\u0022:70,\u0022h\u0022:41},{\u0022x\u0022:15,\u0022y\u0022:46,\u0022w\u0022:70,\u0022h\u0022:41}],\u0022overlay_url\u0022:null},{\u0022id\u0022:5,\u0022name\u0022:\u0022Midnight Neon\u0022,\u0022style\u0022:\u0022neon\u0022,\u0022desc\u0022:\u0022Strip 4 foto, ungu gelap dengan kilau neon\u0022,\u0022canvas\u0022:{\u0022w\u0022:600,\u0022h\u0022:2000},\u0022theme\u0022:{\u0022from\u0022:\u0022#1e1b4b\u0022,\u0022to\u0022:\u0022#7e22ce\u0022,\u0022accent\u0022:\u0022#f472b6\u0022,\u0022text\u0022:\u0022#fbcfe8\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022star\u0022,\u0022color\u0022:\u0022#f472b6\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Midnight\u0022,\u0022y\u0022:95.5},\u0022slots\u0022:[{\u0022x\u0022:8,\u0022y\u0022:2,\u0022w\u0022:84,\u0022h\u0022:22},{\u0022x\u0022:8,\u0022y\u0022:25,\u0022w\u0022:84,\u0022h\u0022:22},{\u0022x\u0022:8,\u0022y\u0022:48,\u0022w\u0022:84,\u0022h\u0022:22},{\u0022x\u0022:8,\u0022y\u0022:71,\u0022w\u0022:84,\u0022h\u0022:22}],\u0022overlay_url\u0022:null},{\u0022id\u0022:6,\u0022name\u0022:\u0022Pink Ribbon\u0022,\u0022style\u0022:\u0022ribbon\u0022,\u0022desc\u0022:\u00223 foto: 1 besar + 2 kecil, manis dan lembut\u0022,\u0022canvas\u0022:{\u0022w\u0022:1000,\u0022h\u0022:1500},\u0022theme\u0022:{\u0022from\u0022:\u0022#fbcfe8\u0022,\u0022to\u0022:\u0022#fff1f2\u0022,\u0022accent\u0022:\u0022#ec4899\u0022,\u0022text\u0022:\u0022#be185d\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022heart\u0022,\u0022color\u0022:\u0022#ec4899\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Pink Ribbon\u0022,\u0022y\u0022:93},\u0022slots\u0022:[{\u0022x\u0022:5,\u0022y\u0022:5,\u0022w\u0022:90,\u0022h\u0022:41},{\u0022x\u0022:5,\u0022y\u0022:49,\u0022w\u0022:43,\u0022h\u0022:37},{\u0022x\u0022:52,\u0022y\u0022:49,\u0022w\u0022:43,\u0022h\u0022:37}],\u0022overlay_url\u0022:null},{\u0022id\u0022:7,\u0022name\u0022:\u0022Match Day\u0022,\u0022style\u0022:\u0022pitch\u0022,\u0022desc\u0022:\u0022Strip 3 foto bertema lapangan sepak bola\u0022,\u0022canvas\u0022:{\u0022w\u0022:600,\u0022h\u0022:1800},\u0022theme\u0022:{\u0022from\u0022:\u0022#16a34a\u0022,\u0022to\u0022:\u0022#14532d\u0022,\u0022accent\u0022:\u0022#ffffff\u0022,\u0022text\u0022:\u0022#ffffff\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022dot\u0022,\u0022color\u0022:\u0022#ffffff\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022MATCH DAY\u0022,\u0022y\u0022:92},\u0022slots\u0022:[{\u0022x\u0022:8,\u0022y\u0022:3,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:31.5,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:60,\u0022w\u0022:84,\u0022h\u0022:27}],\u0022overlay_url\u0022:null}]'))">
+
+    
+    <nav class="sticky top-0 z-40 border-b border-white/10 bg-neutral-950/70 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="" class="flex items-center gap-2 text-xl font-bold">
+                Payboth
+            </a>
+            <div class="hidden items-center gap-8 text-sm text-neutral-300 md:flex">
+                <a href="#cara" class="hover:text-white">Cara Kerja</a>
+                <a href="#fitur" class="hover:text-white">Fitur</a>
+                <a href="#frame" class="hover:text-white">Frame</a>
+                <a href="#faq" class="hover:text-white">FAQ</a>
+            </div>
+            <a href="/frames"
+               class="rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition hover:scale-105">
+                Mulai Foto
+            </a>
+        </div>
+    </nav>
+
+    
+    <header class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-16 lg:grid-cols-2 lg:pt-24">
+        <div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-pink-300">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-pink-400"></span> Gratis, tanpa install
+            </span>
+            <h1 class="mt-6 text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+                Photobooth
+                <span class="bg-gradient-to-r from-pink-400 via-fuchsia-400 to-sky-400 bg-clip-text text-transparent">seru</span>
+                langsung dari jarak jauh
+            </h1>
+            <p class="mt-6 max-w-lg text-lg text-neutral-300">
+                Pilih frame bertema, ambil foto dengan countdown otomatis, tambah stiker dan filter,
+                lalu download hasil HD dalam hitungan detik.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a href="/frames"
+                   class="rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-500 px-9 py-4 text-lg font-bold shadow-xl shadow-pink-500/30 transition hover:scale-105">
+                    Mulai Foto 
+                </a>
+                <a href="#cara" class="rounded-full border border-white/20 px-8 py-4 text-lg font-medium hover:bg-white/10">
+                    Lihat Cara Kerja
+                </a>
+            </div>
+            <div class="mt-10 flex gap-10 text-sm text-neutral-400">
+                <div><p class="text-3xl font-bold text-white">7</p>Frame tematik</div>
+                <div><p class="text-3xl font-bold text-white">HD</p>Hasil PNG</div>
+                <div><p class="text-3xl font-bold text-white">100%</p>Privasi aman</div>
+            </div>
+        </div>
+
+        
+        <div class="relative mx-auto h-[460px] w-full max-w-md sm:h-[540px]">
+            <div class="absolute -inset-10 -z-10 rounded-full bg-gradient-to-tr from-pink-500/25 via-violet-500/20 to-sky-500/25 blur-3xl"></div>
+
+            <div class="float-b absolute left-0 top-10 w-36 sm:w-44" style="--r:-10deg; transform:rotate(-10deg)">
+                <canvas data-frame="1" class="h-auto w-full rounded-lg shadow-2xl ring-4 ring-white/10"></canvas>
+            </div>
+            <div class="float-b absolute left-1/2 top-0 z-10 w-44 -translate-x-1/2 sm:w-56" style="--r:0deg; animation-delay:-2s">
+                <canvas data-frame="6" class="h-auto w-full rounded-lg shadow-2xl ring-4 ring-white/10"></canvas>
+            </div>
+            <div class="float-b absolute right-0 top-16 w-36 sm:w-44" style="--r:9deg; transform:rotate(9deg); animation-delay:-4s">
+                <canvas data-frame="2" class="h-auto w-full rounded-lg shadow-2xl ring-4 ring-white/10"></canvas>
+            </div>
+        </div>
+    </header>
+
+    
+       
+    <section id="cara" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+        <div class="mb-12 text-center">
+            <p class="text-sm uppercase tracking-widest text-pink-400">Cara Kerja</p>
+            <h2 class="mt-2 text-4xl font-bold">Tiga langkah, selesai</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+                            <div class="relative rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:-translate-y-1 hover:bg-white/10">
+                    <span class="absolute right-6 top-4 text-6xl font-bold text-white/5">1</span>
+                    <h3 class="text-xl font-semibold">Pilih frame</h3>
+                    <p class="mt-2 text-neutral-400">Pilih layout dan tema favoritmu dari koleksi frame.</p>
+                </div>
+                            <div class="relative rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:-translate-y-1 hover:bg-white/10">
+                    <span class="absolute right-6 top-4 text-6xl font-bold text-white/5">2</span>
+                    <h3 class="text-xl font-semibold">Berpose</h3>
+                    <p class="mt-2 text-neutral-400">Countdown otomatis, kamu tinggal bergaya. Foto yang kurang bagus bisa diulang per slot.</p>
+                </div>
+                            <div class="relative rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:-translate-y-1 hover:bg-white/10">
+                    <span class="absolute right-6 top-4 text-6xl font-bold text-white/5">3</span>
+                    <h3 class="text-xl font-semibold">Download</h3>
+                    <p class="mt-2 text-neutral-400">Tambah stiker, lalu simpan hasil PNG HD ke perangkatmu.</p>
+                </div>
+                    </div>
+    </section>
+
+    
+    <section id="fitur" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+        <div class="mb-12 text-center">
+            <p class="text-sm uppercase tracking-widest text-pink-400">Fitur</p>
+            <h2 class="mt-2 text-4xl font-bold">Lebih dari sekadar webcam</h2>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] p-6">
+                    <div class="text-3xl"></div>
+                    <h3 class="mt-3 text-lg font-semibold">Countdown otomatis</h3>
+                    <p class="mt-1 text-sm text-neutral-400">Timer 3, 5, atau 10 detik, semua slot terisi berurutan.</p>
+                </div>
+                            <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] p-6">
+                    <div class="text-3xl"></div>
+                    <h3 class="mt-3 text-lg font-semibold">Filter real-time</h3>
+                    <p class="mt-1 text-sm text-neutral-400">Normal, B&amp;W, Sepia, Vivid, Soft, dan Cool langsung di kamera.</p>
+                </div>
+                            <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] p-6">
+                    <div class="text-3xl"></div>
+                    <h3 class="mt-3 text-lg font-semibold">Stiker bebas</h3>
+                    <p class="mt-1 text-sm text-neutral-400">Geser, besarkan, putar, dan hapus stiker sesuka hati.</p>
+                </div>
+                            <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] p-6">
+                    <div class="text-3xl"></div>
+                    <h3 class="mt-3 text-lg font-semibold">Ulang per slot</h3>
+                    <p class="mt-1 text-sm text-neutral-400">Tidak puas dengan satu foto? Ulang yang itu saja.</p>
+                </div>
+                            <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] p-6">
+                    <div class="text-3xl"></div>
+                    <h3 class="mt-3 text-lg font-semibold">Mobile friendly</h3>
+                    <p class="mt-1 text-sm text-neutral-400">Jalan mulus di HP, tablet, dan laptop, termasuk ganti kamera.</p>
+                </div>
+                            <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/[0.02] p-6">
+                    <div class="text-3xl"></div>
+                    <h3 class="mt-3 text-lg font-semibold">Privasi terjaga</h3>
+                    <p class="mt-1 text-sm text-neutral-400">Foto diproses di browsermu, tidak diunggah ke server.</p>
+                </div>
+                    </div>
+    </section>
+
+    
+    
+    <section id="frame" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+        <div class="mb-12 text-center">
+            <p class="text-sm uppercase tracking-widest text-pink-400">Koleksi Frame</p>
+            <h2 class="mt-2 text-4xl font-bold">Pilih gayamu</h2>
+            <p class="mt-2 text-neutral-400">Beberapa contoh dari 7 frame yang tersedia.</p>
+        </div>
+
+        <div class="mx-auto grid max-w-3xl grid-cols-3 gap-6 sm:gap-10">
+                            <a href="/booth/1" class="group text-center">
+                    <canvas data-frame="1"
+                            class="h-auto w-full rounded-lg shadow-xl ring-2 ring-white/10 transition duration-300 group-hover:-translate-y-2 group-hover:ring-pink-400"></canvas>
+                    <p class="mt-3 text-sm font-semibold">Racing Zoom</p>
+                    <p class="text-xs text-neutral-500">3 foto</p>
+                </a>
+                            <a href="/booth/2" class="group text-center">
+                    <canvas data-frame="2"
+                            class="h-auto w-full rounded-lg shadow-xl ring-2 ring-white/10 transition duration-300 group-hover:-translate-y-2 group-hover:ring-pink-400"></canvas>
+                    <p class="mt-3 text-sm font-semibold">Wild City</p>
+                    <p class="text-xs text-neutral-500">6 foto</p>
+                </a>
+                            <a href="/booth/3" class="group text-center">
+                    <canvas data-frame="3"
+                            class="h-auto w-full rounded-lg shadow-xl ring-2 ring-white/10 transition duration-300 group-hover:-translate-y-2 group-hover:ring-pink-400"></canvas>
+                    <p class="mt-3 text-sm font-semibold">Toy Room</p>
+                    <p class="text-xs text-neutral-500">4 foto</p>
+                </a>
+                    </div>
+
+        <div class="mt-12 text-center">
+            <a href="/frames"
+               class="inline-block rounded-full border border-white/20 px-8 py-3 font-medium transition hover:bg-white/10">
+                Lihat semua frame
+            </a>
+        </div>
+    </section>
+
+    
+    <section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-6 py-20">
+        <div class="mb-10 text-center">
+            <p class="text-sm uppercase tracking-widest text-pink-400">FAQ</p>
+            <h2 class="mt-2 text-4xl font-bold">Pertanyaan umum</h2>
+        </div>
+        <div class="space-y-3">
+                            <details class="group rounded-2xl border border-white/10 bg-white/5 p-5 open:bg-white/10">
+                    <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                        Apakah Payboth gratis?
+                        <span class="text-pink-400 transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-neutral-400">Ya, semua frame dan fitur bisa dipakai gratis, termasuk download hasil HD.</p>
+                </details>
+                            <details class="group rounded-2xl border border-white/10 bg-white/5 p-5 open:bg-white/10">
+                    <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                        Apakah fotoku disimpan di server?
+                        <span class="text-pink-400 transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-neutral-400">Tidak. Foto diproses langsung di browser dan baru tersimpan ketika kamu menekan download.</p>
+                </details>
+                            <details class="group rounded-2xl border border-white/10 bg-white/5 p-5 open:bg-white/10">
+                    <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                        Kenapa kameraku tidak menyala?
+                        <span class="text-pink-400 transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-neutral-400">Pastikan kamu mengizinkan akses kamera di browser dan tidak ada aplikasi lain yang memakai kamera.</p>
+                </details>
+                            <details class="group rounded-2xl border border-white/10 bg-white/5 p-5 open:bg-white/10">
+                    <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                        Bisa dipakai di HP?
+                        <span class="text-pink-400 transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-neutral-400">Bisa. Buka lewat Chrome atau Safari, lalu izinkan akses kamera.</p>
+                </details>
+                    </div>
+    </section>
+
+    
+    <section class="mx-auto max-w-5xl px-6 pb-24">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-pink-500 via-fuchsia-500 to-violet-600 p-12 text-center shadow-2xl shadow-pink-500/20">
+            <h2 class="text-4xl font-bold md:text-5xl">Siap bergaya?</h2>
+            <p class="mx-auto mt-3 max-w-md text-white/80">Buka kamera, pilih frame, dan abadikan momenmu sekarang.</p>
+            <a href="/frames"
+               class="mt-8 inline-block rounded-full bg-white px-10 py-4 text-lg font-bold text-fuchsia-600 transition hover:scale-105">
+                Mulai Sekarang →
+            </a>
+        </div>
+    </section>
+
+    
+    <footer class="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
+        © 2026 Payboth. 
+    </footer>
+</div>
+</body>
+</html>

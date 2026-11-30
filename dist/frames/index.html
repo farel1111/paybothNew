@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="msraFafpJposyiFwBNG2AQ9YLEdCKxr8COyEE4Y4">
+    <title>Pilih Frame - Photobooth Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/build/assets/app-DnvkXFB4.css" /><link rel="modulepreload" as="script" href="/build/assets/app-DQliuXOn.js" /><link rel="stylesheet" href="/build/assets/app-DnvkXFB4.css" /><script type="module" src="/build/assets/app-DQliuXOn.js"></script></head>
+<body class="min-h-screen bg-[#0c0b0a] font-sans text-stone-100 antialiased">
+    <div x-data="framePicker(JSON.parse('[{\u0022id\u0022:1,\u0022name\u0022:\u0022Racing Zoom\u0022,\u0022style\u0022:\u0022racing\u0022,\u0022desc\u0022:\u0022Strip 3 foto, kencang dan penuh energi\u0022,\u0022canvas\u0022:{\u0022w\u0022:600,\u0022h\u0022:1800},\u0022theme\u0022:{\u0022from\u0022:\u0022#ef4444\u0022,\u0022to\u0022:\u0022#7f1d1d\u0022,\u0022accent\u0022:\u0022#facc15\u0022,\u0022text\u0022:\u0022#ffffff\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022bolt\u0022,\u0022color\u0022:\u0022#facc15\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022FULL THROTTLE\u0022,\u0022y\u0022:90.5},\u0022slots\u0022:[{\u0022x\u0022:8,\u0022y\u0022:3,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:31.5,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:60,\u0022w\u0022:84,\u0022h\u0022:27}],\u0022overlay_url\u0022:null},{\u0022id\u0022:2,\u0022name\u0022:\u0022Wild City\u0022,\u0022style\u0022:\u0022skyline\u0022,\u0022desc\u0022:\u0022Grid 2x3, senja kota yang hangat\u0022,\u0022canvas\u0022:{\u0022w\u0022:1200,\u0022h\u0022:1800},\u0022theme\u0022:{\u0022from\u0022:\u0022#fb923c\u0022,\u0022to\u0022:\u0022#0ea5e9\u0022,\u0022accent\u0022:\u0022#ffffff\u0022,\u0022text\u0022:\u0022#ffffff\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022paw\u0022,\u0022color\u0022:\u0022#ffffff\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Wild City\u0022,\u0022y\u0022:90},\u0022slots\u0022:[{\u0022x\u0022:5,\u0022y\u0022:3,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:52,\u0022y\u0022:3,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:5,\u0022y\u0022:31,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:52,\u0022y\u0022:31,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:5,\u0022y\u0022:59,\u0022w\u0022:43,\u0022h\u0022:26},{\u0022x\u0022:52,\u0022y\u0022:59,\u0022w\u0022:43,\u0022h\u0022:26}],\u0022overlay_url\u0022:null},{\u0022id\u0022:3,\u0022name\u0022:\u0022Toy Room\u0022,\u0022style\u0022:\u0022toy\u0022,\u0022desc\u0022:\u0022Grid 2x2, langit biru dan selotip warna\u0022,\u0022canvas\u0022:{\u0022w\u0022:1200,\u0022h\u0022:1600},\u0022theme\u0022:{\u0022from\u0022:\u0022#38bdf8\u0022,\u0022to\u0022:\u0022#e0f2fe\u0022,\u0022accent\u0022:\u0022#facc15\u0022,\u0022text\u0022:\u0022#0c4a6e\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022cloud\u0022,\u0022color\u0022:\u0022#ffffff\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Toy Day\u0022,\u0022y\u0022:92},\u0022slots\u0022:[{\u0022x\u0022:5,\u0022y\u0022:4,\u0022w\u0022:43,\u0022h\u0022:40},{\u0022x\u0022:52,\u0022y\u0022:4,\u0022w\u0022:43,\u0022h\u0022:40},{\u0022x\u0022:5,\u0022y\u0022:47,\u0022w\u0022:43,\u0022h\u0022:40},{\u0022x\u0022:52,\u0022y\u0022:47,\u0022w\u0022:43,\u0022h\u0022:40}],\u0022overlay_url\u0022:null},{\u0022id\u0022:4,\u0022name\u0022:\u0022Retro Film\u0022,\u0022style\u0022:\u0022film\u0022,\u0022desc\u0022:\u00222 foto besar, strip film klasik dengan cap tanggal\u0022,\u0022canvas\u0022:{\u0022w\u0022:1000,\u0022h\u0022:1600},\u0022theme\u0022:{\u0022from\u0022:\u0022#fef3c7\u0022,\u0022to\u0022:\u0022#fcd34d\u0022,\u0022accent\u0022:\u0022#78350f\u0022,\u0022text\u0022:\u0022#78350f\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022dot\u0022,\u0022color\u0022:\u0022#78350f\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022PAYBOTH\u0022,\u0022y\u0022:92},\u0022slots\u0022:[{\u0022x\u0022:15,\u0022y\u0022:3,\u0022w\u0022:70,\u0022h\u0022:41},{\u0022x\u0022:15,\u0022y\u0022:46,\u0022w\u0022:70,\u0022h\u0022:41}],\u0022overlay_url\u0022:null},{\u0022id\u0022:5,\u0022name\u0022:\u0022Midnight Neon\u0022,\u0022style\u0022:\u0022neon\u0022,\u0022desc\u0022:\u0022Strip 4 foto, ungu gelap dengan kilau neon\u0022,\u0022canvas\u0022:{\u0022w\u0022:600,\u0022h\u0022:2000},\u0022theme\u0022:{\u0022from\u0022:\u0022#1e1b4b\u0022,\u0022to\u0022:\u0022#7e22ce\u0022,\u0022accent\u0022:\u0022#f472b6\u0022,\u0022text\u0022:\u0022#fbcfe8\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022star\u0022,\u0022color\u0022:\u0022#f472b6\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Midnight\u0022,\u0022y\u0022:95.5},\u0022slots\u0022:[{\u0022x\u0022:8,\u0022y\u0022:2,\u0022w\u0022:84,\u0022h\u0022:22},{\u0022x\u0022:8,\u0022y\u0022:25,\u0022w\u0022:84,\u0022h\u0022:22},{\u0022x\u0022:8,\u0022y\u0022:48,\u0022w\u0022:84,\u0022h\u0022:22},{\u0022x\u0022:8,\u0022y\u0022:71,\u0022w\u0022:84,\u0022h\u0022:22}],\u0022overlay_url\u0022:null},{\u0022id\u0022:6,\u0022name\u0022:\u0022Pink Ribbon\u0022,\u0022style\u0022:\u0022ribbon\u0022,\u0022desc\u0022:\u00223 foto: 1 besar + 2 kecil, manis dan lembut\u0022,\u0022canvas\u0022:{\u0022w\u0022:1000,\u0022h\u0022:1500},\u0022theme\u0022:{\u0022from\u0022:\u0022#fbcfe8\u0022,\u0022to\u0022:\u0022#fff1f2\u0022,\u0022accent\u0022:\u0022#ec4899\u0022,\u0022text\u0022:\u0022#be185d\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022heart\u0022,\u0022color\u0022:\u0022#ec4899\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022Pink Ribbon\u0022,\u0022y\u0022:93},\u0022slots\u0022:[{\u0022x\u0022:5,\u0022y\u0022:5,\u0022w\u0022:90,\u0022h\u0022:41},{\u0022x\u0022:5,\u0022y\u0022:49,\u0022w\u0022:43,\u0022h\u0022:37},{\u0022x\u0022:52,\u0022y\u0022:49,\u0022w\u0022:43,\u0022h\u0022:37}],\u0022overlay_url\u0022:null},{\u0022id\u0022:7,\u0022name\u0022:\u0022Match Day\u0022,\u0022style\u0022:\u0022pitch\u0022,\u0022desc\u0022:\u0022Strip 3 foto bertema lapangan sepak bola\u0022,\u0022canvas\u0022:{\u0022w\u0022:600,\u0022h\u0022:1800},\u0022theme\u0022:{\u0022from\u0022:\u0022#16a34a\u0022,\u0022to\u0022:\u0022#14532d\u0022,\u0022accent\u0022:\u0022#ffffff\u0022,\u0022text\u0022:\u0022#ffffff\u0022,\u0022pattern\u0022:{\u0022type\u0022:\u0022dot\u0022,\u0022color\u0022:\u0022#ffffff\u0022}},\u0022caption\u0022:{\u0022text\u0022:\u0022MATCH DAY\u0022,\u0022y\u0022:92},\u0022slots\u0022:[{\u0022x\u0022:8,\u0022y\u0022:3,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:31.5,\u0022w\u0022:84,\u0022h\u0022:27},{\u0022x\u0022:8,\u0022y\u0022:60,\u0022w\u0022:84,\u0022h\u0022:27}],\u0022overlay_url\u0022:null}]'))"
+     @keydown.right.window="next()" @keydown.left.window="prev()"
+     class="mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-6 sm:px-8">
+
+    
+    <header class="flex items-center justify-between border-b border-white/10 pb-5">
+        <a href="" class="text-lg font-extrabold tracking-tight">payboth</a>
+        <ol class="hidden items-center gap-3 text-sm text-stone-500 sm:flex">
+            <li class="font-semibold text-stone-100">1 &nbsp;Pilih frame</li>
+            <li class="h-px w-8 bg-white/15"></li>
+            <li>2 &nbsp;Ambil foto</li>
+            <li class="h-px w-8 bg-white/15"></li>
+            <li>3 &nbsp;Unduh</li>
+        </ol>
+        <a href="" class="text-sm text-stone-400 transition hover:text-white">Kembali</a>
+    </header>
+
+    <div class="grid flex-1 gap-8 py-8 lg:grid-cols-[320px_1fr] lg:gap-12">
+
+        
+        <aside class="order-2 lg:order-1">
+            <p class="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Koleksi</p>
+            <h1 class="mb-5 text-3xl font-extrabold tracking-tight">Pilih frame</h1>
+
+            <div class="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-2 lg:overflow-visible lg:px-0 lg:pb-0">
+                                    <button type="button" @click="select(0)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 0
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 600/1800"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">01</span>
+                            <span class="block truncate font-semibold">Racing Zoom</span>
+                            <span class="block text-sm text-stone-500">3 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">1</span>
+                    </button>
+                                    <button type="button" @click="select(1)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 1
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 1200/1800"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">02</span>
+                            <span class="block truncate font-semibold">Wild City</span>
+                            <span class="block text-sm text-stone-500">6 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">2</span>
+                    </button>
+                                    <button type="button" @click="select(2)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 2
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 1200/1600"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">03</span>
+                            <span class="block truncate font-semibold">Toy Room</span>
+                            <span class="block text-sm text-stone-500">4 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">3</span>
+                    </button>
+                                    <button type="button" @click="select(3)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 3
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 1000/1600"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">04</span>
+                            <span class="block truncate font-semibold">Retro Film</span>
+                            <span class="block text-sm text-stone-500">2 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">4</span>
+                    </button>
+                                    <button type="button" @click="select(4)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 4
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 600/2000"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">05</span>
+                            <span class="block truncate font-semibold">Midnight Neon</span>
+                            <span class="block text-sm text-stone-500">4 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">5</span>
+                    </button>
+                                    <button type="button" @click="select(5)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 5
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 1000/1500"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">06</span>
+                            <span class="block truncate font-semibold">Pink Ribbon</span>
+                            <span class="block text-sm text-stone-500">3 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">6</span>
+                    </button>
+                                    <button type="button" @click="select(6)"
+                            class="group flex shrink-0 items-center gap-4 rounded-2xl border p-3 text-left transition lg:shrink"
+                            :class="current === 6
+                                ? 'border-white/25 bg-white/[0.08]'
+                                : 'border-transparent hover:bg-white/[0.04]'">
+                        <canvas data-thumb
+                                class="h-20 w-auto rounded-md shadow-lg shadow-black/40 ring-1 ring-white/10"
+                                style="aspect-ratio: 600/1800"></canvas>
+                        <span class="hidden min-w-0 sm:block">
+                            <span class="block text-xs font-semibold tabular-nums text-stone-500">07</span>
+                            <span class="block truncate font-semibold">Match Day</span>
+                            <span class="block text-sm text-stone-500">3 foto</span>
+                        </span>
+                        <span class="block pr-2 text-sm font-semibold sm:hidden">7</span>
+                    </button>
+                            </div>
+        </aside>
+
+        
+        <section class="order-1 flex flex-col lg:order-2">
+            <div class="relative flex flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 px-6 py-10"
+                 :style="`background:
+                    radial-gradient(60% 60% at 50% 45%, ${active.theme.from}33, transparent 70%),
+                    #151413`">
+
+                <button type="button" @click="prev()" aria-label="Frame sebelumnya"
+                        class="absolute left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/30 backdrop-blur transition hover:bg-white/10 sm:grid">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+                <button type="button" @click="next()" aria-label="Frame berikutnya"
+                        class="absolute right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/30 backdrop-blur transition hover:bg-white/10 sm:grid">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+
+                <canvas x-ref="main"
+                        class="w-auto max-w-full rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,.8)] ring-1 ring-white/10 transition duration-200"
+                        :class="fading ? 'translate-y-2 opacity-0' : 'translate-y-0 opacity-100'"
+                        :style="`height:min(66vh,700px); aspect-ratio:${active.canvas.w}/${active.canvas.h}`"></canvas>
+            </div>
+
+            
+            <div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+                        Frame <span x-text="String(active.id).padStart(2, '0')"></span>
+                        <span class="text-stone-700"> / </span>
+                        <span x-text="String(frames.length).padStart(2, '0')"></span>
+                    </p>
+                    <h2 class="mt-1 text-3xl font-extrabold tracking-tight" x-text="active.name"></h2>
+                    <p class="mt-1 text-stone-400" x-text="active.desc"></p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <p class="text-2xl font-extrabold leading-none" x-text="active.slots.length"></p>
+                        <p class="text-xs text-stone-500">foto</p>
+                    </div>
+                    <a :href="'/booth/' + active.id"
+                       class="inline-flex items-center gap-2 rounded-full bg-stone-100 px-7 py-3.5 font-bold text-stone-900 transition hover:bg-white">
+                        Gunakan frame ini
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>
