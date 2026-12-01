@@ -280,6 +280,11 @@ export function renderFrame(ctx, frame, opts = {}) {
     const { w, h } = frame.canvas;
     const t = frame.theme;
     const style = frame.style || 'toy';
+        const safe = (name, fn) => {
+        ctx.save();
+        try { fn(); } catch (e) { console.error(`Dekorasi "${name}" gagal:`, e); }
+        ctx.restore();
+    };
 
     const g = ctx.createLinearGradient(0, 0, w * 0.3, h);
     g.addColorStop(0, t.from);
@@ -345,5 +350,5 @@ export function renderFrame(ctx, frame, opts = {}) {
         }
     });
 
-    (fg[style] || (() => {}))(ctx, w, h,)
+    safe('fg-' + style, () => (fg[style] || (() => {}))(ctx, w, h, t, px));
 }

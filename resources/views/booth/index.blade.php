@@ -11,7 +11,7 @@
             <h1 class="mt-1 text-3xl font-bold">{{ $frame['name'] }}</h1>
         </div>
         <button @click="switchCamera()" class="rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10">
-            🔄 Ganti kamera
+            Ganti kamera
         </button>
     </header>
 
@@ -23,7 +23,7 @@
 
             <div class="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-black shadow-2xl ring-4 ring-white/10 transition-all"
                  :style="`aspect-ratio:${ratio}`">
-                <video x-ref="video" playsinline muted class="h-full w-full object-cover"
+                <video x-ref="video" autoplay playsinline muted class="h-full w-full object-cover"
                        :style="`filter:${filter}; transform:${facing === 'user' ? 'scaleX(-1)' : 'none'}`"></video>
 
                 <div x-show="countdown" x-cloak class="absolute inset-0 flex items-center justify-center bg-black/30">
@@ -53,9 +53,9 @@
             </div>
 
             {{-- timer + tombol --}}
-            <div class="flex items-center gap-6">
+            <div class="flex flex-wrap items-center justify-center gap-6">
                 <div class="flex items-center gap-2 text-sm text-neutral-300">
-                    ⏱
+                    Timer
                     <template x-for="d in [3, 5, 10]" :key="d">
                         <button @click="delay = d" class="h-9 w-9 rounded-full text-xs font-semibold transition"
                                 :class="delay === d ? 'bg-white text-black' : 'bg-white/10 hover:bg-white/20'"
@@ -65,9 +65,9 @@
 
                 <button @click="start()" :disabled="!ready || mode === 'shooting'"
                         class="rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-500 px-10 py-4 text-lg font-bold shadow-lg shadow-pink-500/30 transition hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
-                    <span x-show="mode === 'idle'">📸 Mulai Foto</span>
+                    <span x-show="mode === 'idle'">Mulai Foto</span>
                     <span x-show="mode === 'shooting'" x-cloak>Sedang memotret...</span>
-                    <span x-show="mode === 'done'" x-cloak>🔁 Foto Ulang Semua</span>
+                    <span x-show="mode === 'done'" x-cloak>Foto Ulang Semua</span>
                 </button>
             </div>
         </section>
@@ -93,7 +93,7 @@
             {{-- panel stiker --}}
             <div class="w-full max-w-md rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
                 <div class="mb-3 flex items-center justify-between">
-                    <h3 class="font-semibold">✨ Stiker</h3>
+                    <h3 class="font-semibold">Stiker</h3>
                     <button x-show="stickerCount" x-cloak @click="clearStickers()" class="text-xs text-neutral-400 hover:text-white">Hapus semua</button>
                 </div>
 
@@ -141,7 +141,7 @@
                         <span class="w-14 text-neutral-400">Putar</span>
                         <input type="range" class="flex-1" min="-180" max="180" x-model="selRot" @input="setRot()">
                     </label>
-                    <button @click="removeSelected()" class="rounded-full bg-red-500/20 px-4 py-1.5 text-red-300 hover:bg-red-500/30">🗑 Hapus stiker ini</button>
+                    <button @click="removeSelected()" class="rounded-full bg-red-500/20 px-4 py-1.5 text-red-300 hover:bg-red-500/30">Hapus stiker ini</button>
                 </div>
 
                 <p class="mt-3 text-xs text-neutral-500">Klik stiker untuk menambah, lalu geser di preview untuk memindah.</p>
@@ -149,7 +149,7 @@
 
             <div x-show="mode === 'done'" x-cloak class="flex gap-3">
                 <button @click="download()" class="rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-500 px-7 py-3 font-bold transition hover:scale-105">
-                    ⬇ Download PNG
+                    Download PNG
                 </button>
                 <button @click="reset()" class="rounded-full border border-white/20 px-7 py-3 hover:bg-white/10">
                     Reset

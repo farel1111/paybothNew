@@ -10,6 +10,7 @@ export default (frame, imgStickers = []) => {
     let overlayImg = null;
     let placed = [];
     let drag = null;
+    let camToken = 0;
 
     return {
         frame,
@@ -48,10 +49,17 @@ export default (frame, imgStickers = []) => {
         emojiGroup: 'Balap',
 
         async init() {
-            await fontsReady();
-            if (frame.overlay_url) overlayImg = await loadImage(frame.overlay_url).catch(() => null);
-            this.draw();
-            await this.startCamera();
+            this.startCamera(); // langsung nyalakan, jangan tunggu font
+
+            try {
+                await Promise.race([fontsReady(), sleep(1500)]);
+                if (frame.overlay_url) overlayImg = await loadImage(frame.overlay_url).catch(() => null);
+                this.draw();
+            } catch (e) {
+                console.error('Gagal menggambar frame:', e);
+                this.error = 'Frame gagal ditampilkan: ' + e.message;
+            }
+
             window.addEventListener('beforeunload', () => this.stopCamera());
         },
 
@@ -66,6 +74,7 @@ export default (frame, imgStickers = []) => {
 
         draw(highlight = -1) {
             const c = this.$refs.preview;
+            if (!c) return;
             c.width = frame.canvas.w;
             c.height = frame.canvas.h;
             const ctx = c.getContext('2d');
@@ -75,21 +84,54 @@ export default (frame, imgStickers = []) => {
 
         // ---------- kamera ----------
         async startCamera() {
+            const token = ++camToken;
             this.stopCamera();
             this.error = null;
             this.ready = false;
-            try {
-                stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: this.facing, width: { ideal: 1920 }, height: { ideal: 1080 } },
-                    audio: false,
-                });
-                this.$refs.video.srcObject = stream;
-                await this.$refs.video.play();
-                this.ready = true;
-            } catch (e) {
-                console.error('Camera error:', e);
-                this.error = `${e.name}: ${e.message}`;
+
+            const attempts = [
+                { video: { facingMode: { ideal: this.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
+                { video: { facingMode: { ideal: this.facing } }, audio: false },
+                { video: true, audio: false },
+            ];
+
+            let s = null;
+            let lastErr = null;
+            for (const constraints of attempts) {
+                try {
+                    s = await navigator.mediaDevices.getUserMedia(constraints);
+                    break;
+                } catch (e) {
+                    lastErr = e;
+                    if (e.name === 'NotAllowedError') break;
+                }
             }
+
+            // ada permintaan kamera yang lebih baru, buang yang ini
+            if (token !== camToken) {
+                s?.getTracks().forEach((t) => t.stop());
+                return;
+            }
+
+            if (!s) {
+                console.error('Camera error:', lastErr);
+                this.error =
+                    lastErr?.name === 'NotAllowedError'
+                        ? 'Izin kamera ditolak. Klik ikon gembok di address bar lalu izinkan kamera.'
+                        : `${lastErr?.name}: ${lastErr?.message}`;
+                return;
+            }
+
+            stream = s;
+            const v = this.$refs.video;
+            v.muted = true;
+            v.srcObject = s;
+            try {
+                await v.play();
+            } catch (e) {
+                console.warn('play() ditunda:', e);
+            }
+            this.ready = true; // jangan bergantung pada play()
         },
 
         stopCamera() {
@@ -115,6 +157,10 @@ export default (frame, imgStickers = []) => {
             const w = Math.round((s.w / 100) * frame.canvas.w);
             const h = Math.round((s.h / 100) * frame.canvas.h);
             const v = this.$refs.video;
+
+            if (!v.videoWidth || !v.videoHeight) {
+                throw new Error('Kamera belum siap, coba lagi sebentar.');
+            }
 
             const target = w / h;
             const src = v.videoWidth / v.videoHeight;
@@ -146,32 +192,46 @@ export default (frame, imgStickers = []) => {
         async start() {
             if (!this.ready || this.mode === 'shooting') return;
             this.mode = 'shooting';
+            this.error = null;
             shots = Array(n).fill(null);
             this.taken = Array(n).fill(false);
             this.select(-1);
 
-            for (let i = 0; i < n; i++) {
-                this.currentSlot = i;
-                this.draw(i);
-                await this.runCountdown();
-                this.capture(i);
-                this.draw(i);
-                await sleep(700);
+            try {
+                for (let i = 0; i < n; i++) {
+                    this.currentSlot = i;
+                    this.draw(i);
+                    await this.runCountdown();
+                    this.capture(i);
+                    this.draw(i);
+                    await sleep(700);
+                }
+                this.currentSlot = 0;
+                this.draw();
+                this.mode = 'done';
+            } catch (e) {
+                console.error('Gagal memotret:', e);
+                this.error = 'Gagal memotret: ' + e.message;
+                this.countdown = null;
+                this.mode = 'idle';
             }
-
-            this.currentSlot = 0;
-            this.draw();
-            this.mode = 'done';
         },
 
         async retake(i) {
             if (this.mode === 'shooting') return;
             this.mode = 'shooting';
-            this.currentSlot = i;
-            this.draw(i);
-            await this.runCountdown();
-            this.capture(i);
-            this.draw();
+            this.error = null;
+            try {
+                this.currentSlot = i;
+                this.draw(i);
+                await this.runCountdown();
+                this.capture(i);
+                this.draw();
+            } catch (e) {
+                console.error('Gagal ulang foto:', e);
+                this.error = 'Gagal ulang foto: ' + e.message;
+                this.countdown = null;
+            }
             this.mode = 'done';
         },
 
