@@ -131,7 +131,7 @@ export default (frame, imgStickers = []) => {
             } catch (e) {
                 console.warn('play() ditunda:', e);
             }
-            this.ready = true; // jangan bergantung pada play()
+            this.ready = true; 
         },
 
         stopCamera() {

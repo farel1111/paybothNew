@@ -10,7 +10,7 @@ export const loadImage = (src) =>
         img.src = src;
     });
 
-// angka acak yang konsisten, supaya preview dan hasil download identik
+// angka acak konsisten, supaya preview dan hasil download identik
 const rng = (seed) => () => {
     seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -81,7 +81,7 @@ function pattern(ctx, type, color, w, h) {
 
 /* ---------- dekorasi latar per gaya ---------- */
 const bg = {
-    racing(c, w, h, t) {
+    racing(c, w, h) {
         c.save();
         c.fillStyle = '#fff';
         c.globalAlpha = 0.07;
@@ -92,7 +92,6 @@ const bg = {
             c.fill();
         }
         c.restore();
-        // pita bendera catur di bawah
         const sq = w * 0.04, y0 = h - w * 0.085, x0 = w * 0.04;
         c.save();
         c.beginPath(); c.rect(x0, y0, w * 0.92, sq * 2); c.clip();
@@ -230,8 +229,8 @@ const ball = (c, x, y, r) => {
 };
 
 const fg = {
-    toy(c, w, h, t, slots) {
-        slots.forEach((s, i) => {
+    toy(c, w, h, t, slots = []) {
+        slots.forEach((s) => {
             tape(c, s.x + s.w * 0.12, s.y, w * 0.12, w * 0.04, -0.5, 'rgba(250,204,21,.8)');
             tape(c, s.x + s.w * 0.88, s.y, w * 0.12, w * 0.04, 0.5, 'rgba(244,114,182,.8)');
         });
@@ -239,10 +238,10 @@ const fg = {
         sparkle(c, w * 0.92, h * 0.94, w * 0.05);
         sparkle(c, w * 0.08, h * 0.05, w * 0.035);
     },
-    skyline(c, w, h, t, slots) {
-        slots.forEach((s) => tape(c, s.x + s.w / 2, s.y, w * 0.14, w * 0.04, (Math.random() * 0 + 0.04), 'rgba(255,255,255,.6)'));
+    skyline(c, w, h, t, slots = []) {
+        slots.forEach((s) => tape(c, s.x + s.w / 2, s.y, w * 0.14, w * 0.04, 0.04, 'rgba(255,255,255,.6)'));
     },
-    ribbon(c, w, h, t, slots) {
+    ribbon(c, w, h, t, slots = []) {
         bow(c, w * 0.5, h * 0.012, w * 0.07, t.accent);
         slots.forEach((s) => tape(c, s.x, s.y, w * 0.1, w * 0.035, -0.7, 'rgba(255,255,255,.6)'));
     },
@@ -251,11 +250,9 @@ const fg = {
         ball(c, w * 0.12, h * 0.07, w * 0.04);
     },
     racing(c, w, h) {
-        c.save();
         c.fillStyle = '#facc15';
         c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = w * 0.02;
         shapes.bolt(c, w * 0.9, h * 0.04, w * 0.07);
-        c.restore();
     },
     film() {},
     neon() {},
@@ -280,7 +277,9 @@ export function renderFrame(ctx, frame, opts = {}) {
     const { w, h } = frame.canvas;
     const t = frame.theme;
     const style = frame.style || 'toy';
-        const safe = (name, fn) => {
+
+    // dekorasi yang error dilewati, foto tetap bisa diambil
+    const safe = (name, fn) => {
         ctx.save();
         try { fn(); } catch (e) { console.error(`Dekorasi "${name}" gagal:`, e); }
         ctx.restore();
@@ -292,7 +291,7 @@ export function renderFrame(ctx, frame, opts = {}) {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
     pattern(ctx, t.pattern.type, t.pattern.color, w, h);
-    (bg[style] || (() => {}))(ctx, w, h, t);
+    safe('bg-' + style, () => (bg[style] || (() => {}))(ctx, w, h, t));
 
     // garis tepi ganda
     ctx.strokeStyle = t.accent;
@@ -351,4 +350,29 @@ export function renderFrame(ctx, frame, opts = {}) {
     });
 
     safe('fg-' + style, () => (fg[style] || (() => {}))(ctx, w, h, t, px));
+
+    // caption
+    if (frame.caption) {
+        const cy = (frame.caption.y / 100) * h;
+        ctx.save();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (style === 'film') {
+            ctx.font = `600 ${w * 0.04}px ui-monospace, monospace`;
+            ctx.fillStyle = '#c2410c';
+            const d = new Date();
+            ctx.fillText(`${frame.caption.text}  ·  ${d.getDate()}.${d.getMonth() + 1}.${String(d.getFullYear()).slice(2)}`, w / 2, cy);
+        } else {
+            ctx.font = `700 ${w * 0.075}px ${FONT}`;
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = w * 0.012;
+            ctx.strokeStyle = 'rgba(0,0,0,.22)';
+            ctx.strokeText(frame.caption.text, w / 2, cy + w * 0.005);
+            ctx.fillStyle = t.text;
+            ctx.fillText(frame.caption.text, w / 2, cy);
+        }
+        ctx.restore();
+    }
+
+    grain(ctx, w, h);
+    if (overlay) ctx.drawImage(overlay, 0, 0, w, h);
 }
